@@ -20,6 +20,11 @@ include_files = {
 	".luacheckrc",
 }
 
+exclude_files = {
+	".luarocks/**",
+	"docs/**",
+}
+
 files["spec/**/*.lua"] = { std = "+busted" }
 files["examples/openresty/**/*.lua"] = { std = "+ngx_lua" }
 files["mqtt/loop/detect.lua"] = { std = "+ngx_lua" }

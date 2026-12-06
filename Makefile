@@ -1,7 +1,7 @@
 ROCK_NAME = luamqttt
 ROCKSPEC := $(wildcard *-scm-*.rockspec)
 
-DEV_ROCKS = busted luacheck ldoc luacov
+DEV_ROCKS = busted luacheck ldoc luacov copas luasec lualogging ansicolors
 
 BUSTED =
 
