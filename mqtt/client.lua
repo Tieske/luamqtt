@@ -255,7 +255,7 @@ end
 -- 												upon closing the connection. `connection_obj.close_reason`
 --												(string) will hold the close reason.
 -- @tparam function events.shutdown				`function(client_obj)`<br/>
--- 												upon shutting down the client (diconnecting an no more reconnects).
+-- 												upon shutting down the client (disconnecting and no more reconnects).
 -- @tparam function events.subscribe				`function(suback_packet, client_obj)`<br/>
 -- 												upon a succesful subscription, after receiving the SUBACK packet from the broker
 -- @tparam function events.unsubscribe			`function(unsuback_packet, client_obj)`<br/>
