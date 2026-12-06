@@ -11,44 +11,35 @@ This is a fork of [xHasKx/luamqtt](https://github.com/xHasKx/luamqtt) — a pure
 Install dependencies first (once):
 
 ```sh
-luarocks install busted
-luarocks install luacov
-luarocks install luasocket
-luarocks install luasec
-luarocks install copas
-luarocks install lualogging
-luarocks install ansicolors
+make dev
 ```
 
 Run all tests:
 
 ```sh
-busted
+make test
 ```
 
 Run a single spec file:
 
 ```sh
-busted tests/spec/06-mqtt-client_spec.lua
+busted spec/06-mqtt-client_spec.lua
 ```
 
 Run with coverage:
 
 ```sh
-busted --coverage && luacov
+make test BUSTED="--coverage" && luacov
 ```
 
-Run linting:
+Run linting (rockspecs + luacheck):
 
 ```sh
-./tests/run-luacheck.sh
+make lint
 ```
 
-Run tests across all supported Lua versions (requires hererocks):
-
-```sh
-./tests/run-for-all-lua-versions.sh
-```
+CI runs `make testinst` (tests against the installed rock, not the source tree) across the full Lua version matrix —
+see `.github/workflows/unix_build.yml`.
 
 ## Architecture
 
@@ -79,6 +70,6 @@ Mirrors the connector layer. `mqtt/loop/detect.lua` detects the environment; `mq
 1. Bump `_VERSION` in `mqtt/const.lua`
 2. Update version in `openwrt/Makefile` and `openwrt/make-package-without-openwrt-sources.sh`
 3. Copy `luamqtt-scm-1.rockspec` → `rockspecs/luamqtt-X.Y.Z-1.rockspec` and update `package_version`
-4. Run luacheck, markdownlint, and all-versions test suite
+4. Run `make lint`, `npx markdownlint-cli2 "**/*.md"`, and `make test` (or push and let the CI matrix run it)
 5. Commit and tag as `tX.Y.Z` (use `t` prefix, not `v`)
 6. Push + upload to LuaRocks: `luarocks upload ./rockspecs/luamqtt-X.Y.Z-1.rockspec --api-key=...`

@@ -1,4 +1,4 @@
--- busted -e 'package.path="./?/init.lua;./?.lua;"..package.path' tests/spec/protocol5-make-then-parse.lua
+-- busted -e 'package.path="./?/init.lua;./?.lua;"..package.path' spec/protocol5-make-then-parse.lua
 -- DOC: https://docs.oasis-open.org/mqtt/mqtt/v5.0/cos02/mqtt-v5.0-cos02.html
 
 

@@ -26,6 +26,11 @@ dependencies = {
 	"lua >= 5.1, <= 5.5",
 	"luasocket >= 3.0rc1-2",
 }
+if _VERSION == "Lua 5.1" and type(jit) ~= "table" then
+	-- plain Lua 5.1 (not LuaJIT) has no bitwise operators; mqtt.bitwrap falls
+	-- back to this rock there, while LuaJIT provides its own "bit" module
+	table.insert(dependencies, "luabitop >= 1.0.2")
+end
 build = {
 	type = "builtin",
 	modules = {

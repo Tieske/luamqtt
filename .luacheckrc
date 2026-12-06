@@ -20,7 +20,7 @@ include_files = {
 	".luacheckrc",
 }
 
-files["tests/spec/**/*.lua"] = { std = "+busted" }
+files["spec/**/*.lua"] = { std = "+busted" }
 files["examples/openresty/**/*.lua"] = { std = "+ngx_lua" }
 files["mqtt/loop/detect.lua"] = { std = "+ngx_lua" }
 files["mqtt/loop/nginx.lua"] = { std = "+ngx_lua" }

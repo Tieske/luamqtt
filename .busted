@@ -1,8 +1,8 @@
 return {
   default = {
-    ROOT = { "tests/spec" },
+    ROOT = { "spec" },
     lpath = "./?.lua;./?/?.lua;./?/init.lua",
-    helper = "./tests/configure-log.lua",
+    helper = "./spec/helpers/configure-log.lua",
     verbose = true,
     coverage = false,
     output = "gtest",

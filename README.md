@@ -81,38 +81,27 @@ And of course, any contribution are welcome!
 
 # Tests
 
-To run tests in this git repo you need [**busted**](https://luarocks.org/modules/olivine-labs/busted) as well as some dependencies:
-
-Prepare:
+To run tests in this git repo you need [**busted**](https://luarocks.org/modules/olivine-labs/busted) as well as some
+dependencies. The Makefile handles installing them:
 
 ```sh
-luarocks install busted
-luarocks install luacov
-luarocks install luasocket
-luarocks install luasec
-luarocks install copas
-luarocks install lualogging
-luarocks install ansicolors
+make dev
 ```
 
 Running the tests:
 
-    busted
+    make test
 
-There is a script to run all tests for all supported lua versions, using [hererocks](https://github.com/mpeterv/hererocks):
-
-    ./tests/run-for-all-lua-versions.sh
+CI (see `.github/workflows/unix_build.yml`) runs the same tests against every supported Lua version in a matrix,
+using `make testinst` so the tests exercise the installed rock rather than the local source tree.
 
 # Code coverage
 
 Code coverage may be collected using [luacov](https://keplerproject.github.io/luacov/).
 
-To collect code coverage stats - install luacov using luarocks and then execute:
+To collect code coverage stats, run the tests with the `--coverage` flag and then generate the report:
 
-    # collect stats during tests
-    busted --coverage
-
-    # generate report into luacov.report.out file
+    make test BUSTED="--coverage"
     luacov
 
 # MQTT version
@@ -134,9 +123,9 @@ Standard MIT License, see LICENSE file for full text
 - in file `./openwrt/make-package-without-openwrt-sources.sh`: change `Version: X.Y.Z-P` in $PKG_ROOT/control
 - in file `./openwrt/Makefile`: change `PKG_VERSION:=X.Y.Z` and maybe `PKG_RELEASE:=1`
 - copy file `./luamqtt-scm-1.rockspec` to `./rockspecs/luamqtt-X.Y.Z-1.rockspec` change `local package_version = "scm"`, `local package_version = "X.Y.Z"`
-- run `./tests/run-luacheck.sh` and check output for errors
-- run `./tests/run-markdownlint.sh` and check output for errors
-- run `./tests/run-for-all-lua-versions.sh` and check output for errors
+- run `make lint` and check output for errors
+- run `npx markdownlint-cli2 "**/*.md"` and check output for errors
+- run `make test` and check output for errors
 - run `./openwrt/make-package-without-openwrt-sources.sh` and check output for errors
 - run `git commit`, `git tag vX.Y.Z`
 - run `git push`, `git push --tags`
