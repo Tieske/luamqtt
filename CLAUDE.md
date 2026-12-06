@@ -55,6 +55,7 @@ see `.github/workflows/unix_build.yml`.
 ### Connector layer (`mqtt/connector/`)
 
 Connectors abstract the socket implementation. Auto-detection via `mqtt/loop/detect.lua` checks:
+
 1. `ngx` global present → nginx connector
 2. `copas` already loaded → copas connector
 3. LuaSocket available → luasocket connector (blocking)
