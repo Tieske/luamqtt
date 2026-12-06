@@ -38,15 +38,17 @@ jobs:
         with:
           luaRocksVersion: "3.13.0"
 
-      - name: dependencies
-        run: luarocks install luacov-coveralls
-
       - name: luabitop (plain Lua 5.1 only; LuaJIT provides its own "bit" module)
         if: matrix.luaVersion == '5.1'
         run: luarocks install luabitop
 
+      - name: dependencies
+        run: |
+          make dev
+          luarocks install luacov-coveralls
+
       - name: test
-        run: make testinst BUSTED="--coverage"
+        run: make testinst BUSTED='--coverage --Xoutput "--color"'
 
       - name: Report test coverage
         if: success()
