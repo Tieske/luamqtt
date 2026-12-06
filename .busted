@@ -1,6 +1,5 @@
 return {
   default = {
-    ROOT = { "spec" },
     lpath = "./?.lua;./?/?.lua;./?/init.lua",
     helper = "./spec/helpers/configure-log.lua",
     verbose = true,
