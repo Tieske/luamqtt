@@ -1,4 +1,4 @@
-# Installation
+# 1. Installation
 
 As luamqtt is almost zero-dependency you have to install any optional Lua libraries by
 yourself, before using the luamqtt library.

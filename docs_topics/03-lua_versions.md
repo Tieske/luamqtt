@@ -1,4 +1,4 @@
-# Lua versions
+# 3. Lua versions
 
 It's tested to work on Debian 9 GNU/Linux with Lua versions:
 

@@ -40,4 +40,4 @@ topics = {
 
 format = "markdown"
 plain = true
-style = true
+style = "./docs_topics/"
