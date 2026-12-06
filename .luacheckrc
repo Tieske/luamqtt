@@ -20,7 +20,15 @@ include_files = {
 	".luacheckrc",
 }
 
-files["tests/spec/**/*.lua"] = { std = "+busted" }
+exclude_files = {
+	-- local Lua/LuaRocks installs created by CI (luarocks/gh-actions-lua
+	-- and gh-actions-luarocks), not part of this repo's own code
+	".lua/**",
+	".luarocks/**",
+	"docs/**",
+}
+
+files["spec/**/*.lua"] = { std = "+busted" }
 files["examples/openresty/**/*.lua"] = { std = "+ngx_lua" }
 files["mqtt/loop/detect.lua"] = { std = "+ngx_lua" }
 files["mqtt/loop/nginx.lua"] = { std = "+ngx_lua" }

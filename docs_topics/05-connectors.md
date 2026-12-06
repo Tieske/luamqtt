@@ -1,4 +1,4 @@
-# Connectors
+# 5. Connectors
 
 A connector is a network connection layer for luamqtt. This ensures clean separation between the socket
 implementation and the client/protocol implementation.

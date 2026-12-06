@@ -1,4 +1,4 @@
-# Dependencies
+# 2. Dependencies
 
 The dependencies differ slightly based on the environment you use, and the requirements you have:
 

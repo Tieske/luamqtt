@@ -27,4 +27,4 @@ done, ioloop is stopped
 
 For other examples please see `examples/last-will/` folder.
 
-Also there is a MQTT client tests in `tests/spec/mqtt-client.lua` file, which also may be a good example.
+Also there is a MQTT client tests in `spec/06-mqtt-client_spec.lua` file, which also may be a good example.
