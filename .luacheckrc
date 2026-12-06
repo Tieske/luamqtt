@@ -21,6 +21,9 @@ include_files = {
 }
 
 exclude_files = {
+	-- local Lua/LuaRocks installs created by CI (luarocks/gh-actions-lua
+	-- and gh-actions-luarocks), not part of this repo's own code
+	".lua/**",
 	".luarocks/**",
 	"docs/**",
 }
